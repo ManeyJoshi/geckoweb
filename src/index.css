@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Architectural hairline grid */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 17, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dark .bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial card surface */
+.surface-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 17, 0.09);
+  box-shadow: 0 12px 32px -16px rgba(17, 19, 17, 0.1);
+}
+
+.dark .surface-card {
+  background: #0e110f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85);
+}
+
+/* Marquee animations */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 162, 74, 0.4);
+  border-radius: 9999px;
+}
